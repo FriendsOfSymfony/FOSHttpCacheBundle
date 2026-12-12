@@ -34,7 +34,7 @@ class InvalidateTagCommandTest extends CommandTestCase
         ;
         $client->getContainer()->set('fos_http_cache.cache_manager', $mock);
 
-        $output = $this->runCommand($client, 'fos:httpcache:invalidate:tag my-tag other-tag');
+        $output = $this->runConsoleCommand($client, 'fos:httpcache:invalidate:tag my-tag other-tag');
 
         $this->assertEquals("Sent 1 invalidation request(s)\n", $output);
     }

@@ -30,7 +30,7 @@ final class AttributesListener implements EventSubscriberInterface
         if (true === \is_object($controller)) {
             $class = new \ReflectionClass($controller);
             $method = $class->getMethod('__invoke');
-        } elseif (true === \is_array($controller) && 2 === \count($controller)) {
+        } elseif (true === \is_array($controller)) {
             $class = new \ReflectionClass($controller[0]);
             $method = $class->getMethod($controller[1]);
         } else {

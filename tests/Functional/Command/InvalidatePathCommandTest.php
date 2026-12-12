@@ -38,7 +38,7 @@ class InvalidatePathCommandTest extends CommandTestCase
         ;
         $client->getContainer()->set('fos_http_cache.cache_manager', $mock);
 
-        $output = $this->runCommand($client, 'fos:httpcache:invalidate:path http://example.com/my/path http://example.com/other/path');
+        $output = $this->runConsoleCommand($client, 'fos:httpcache:invalidate:path http://example.com/my/path http://example.com/other/path');
 
         $this->assertEquals("Sent 2 invalidation request(s)\n", $output);
     }

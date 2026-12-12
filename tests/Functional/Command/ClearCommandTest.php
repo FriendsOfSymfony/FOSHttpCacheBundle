@@ -34,7 +34,7 @@ class ClearCommandTest extends CommandTestCase
         ;
         $client->getContainer()->set('fos_http_cache.cache_manager', $mock);
 
-        $output = $this->runCommand($client, 'fos:httpcache:clear');
+        $output = $this->runConsoleCommand($client, 'fos:httpcache:clear');
 
         $this->assertEquals("Sent 1 invalidation request(s)\n", $output);
     }
@@ -61,7 +61,7 @@ class ClearCommandTest extends CommandTestCase
         ;
         $client->getContainer()->set('fos_http_cache.cache_manager', $mock);
 
-        $output = $this->runCommand($client, 'fos:httpcache:clear');
+        $output = $this->runConsoleCommand($client, 'fos:httpcache:clear');
 
         $this->assertEquals("Sent 1 invalidation request(s)\n", $output);
     }
@@ -84,7 +84,7 @@ class ClearCommandTest extends CommandTestCase
         ;
         $client->getContainer()->set('fos_http_cache.cache_manager', $mock);
 
-        $output = $this->runCommand($client, 'fos:httpcache:clear', 1);
+        $output = $this->runConsoleCommand($client, 'fos:httpcache:clear', 1);
 
         $this->assertStringContainsString('The configured HTTP cache does not support "clear" or "invalidate".', $output);
     }
